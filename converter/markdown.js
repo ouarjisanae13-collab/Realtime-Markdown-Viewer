@@ -9,11 +9,14 @@
  }
 
 var markdown = {
-  parse: function (str, strict) {
-    'use strict';
-    str = parseHeadline(str);
-    return str;
-  }
+    parse: function (str, strict) {
+        'use strict';
+        str = str.replace(/\r\n/g, '\n');
+        str = parseHeadline(str);
+        return str;
+    }
 };
+
+module.exports = markdown;
 
 module.exports = markdown;
